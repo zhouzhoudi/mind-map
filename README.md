@@ -21,7 +21,7 @@
 ### 方式 1：从 GitHub 直接装（推荐）
 
 ```bash
-npm i github:your-org/simple-mind-map-enhanced
+npm i github:zhouzhoudi/mind-map
 # 同时安装 peer dependencies
 npm i simple-mind-map vue@~2.7
 ```
@@ -95,8 +95,8 @@ export default defineComponent({
 ## 在本仓库跑 demo
 
 ```bash
-git clone https://github.com/your-org/simple-mind-map-enhanced.git
-cd simple-mind-map-enhanced
+git clone https://github.com/zhouzhoudi/mind-map.git
+cd mind-map
 npm i
 npm run dev
 ```
