@@ -1,0 +1,224 @@
+/* =========================================================================
+ * smm-enhanced 必要样式
+ * 依赖：simple-mind-map 自带的样式（组件会自动按需 import，无需手动引入）
+ * ------------------------------------------------------------------------
+ * 用到的 CSS 变量（可选，不定义会用内置兜底值）：
+ *   --smme-border        分隔线
+ *   --smme-bar-bg        大纲 / 面板底色
+ *   --smme-btn-bg        按钮底色
+ *   --smme-btn-hover     按钮悬停底色
+ *   --smme-text          正文色
+ *   --smme-text-muted    次要文字
+ *   --smme-accent        主色（高亮 tab / 选中框）
+ *   --smme-accent-bg     主色淡底
+ *   --smme-accent-border 主色边框
+ * =========================================================================
+ */
+
+.smme-root {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  box-sizing: border-box;
+}
+
+/* ===== 脑图画布区 ===== */
+.smme-canvas {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.smme-canvas .smm-container {
+  width: 100%;
+  height: 100%;
+}
+
+/* loading 占位 */
+.smme-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  background: var(--smme-bg, #fff);
+  color: var(--smme-text-muted, #6b7280);
+  font-size: 13px;
+  z-index: 10;
+}
+
+.smme-spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2.5px solid var(--smme-border, #e5e4e7);
+  border-top-color: var(--smme-accent, #2563eb);
+  animation: smme-spin 0.9s linear infinite;
+}
+
+@keyframes smme-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== 左侧大纲 CaseOutline ===== */
+.smme-outline {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--smme-border, #e5e4e7);
+  background: var(--smme-bar-bg, #f9fafb);
+  font: inherit;
+}
+
+.smme-outline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--smme-border, #e5e4e7);
+  font-size: 13px;
+  color: var(--smme-text, #08060d);
+}
+
+.smme-outline-count {
+  font-size: 12px;
+  color: var(--smme-text-muted, #6b7280);
+}
+
+.smme-outline-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 12px 0;
+}
+
+.smme-outline-tab {
+  font: inherit;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--smme-border, #e5e4e7);
+  background: var(--smme-btn-bg, #fff);
+  color: var(--smme-text-muted, #6b7280);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.smme-outline-tab:hover {
+  background: var(--smme-btn-hover, #f3f4f6);
+  color: var(--smme-text, #08060d);
+}
+
+.smme-outline-tab.is-active {
+  background: var(--smme-accent-bg, rgba(37, 99, 235, 0.08));
+  border-color: var(--smme-accent-border, rgba(37, 99, 235, 0.35));
+  color: var(--smme-accent, #2563eb);
+}
+
+.smme-outline-search {
+  margin: 8px 12px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 13px;
+  border-radius: 6px;
+  border: 1px solid var(--smme-border, #e5e4e7);
+  background: var(--smme-btn-bg, #fff);
+  color: var(--smme-text, #08060d);
+  outline: none;
+}
+
+.smme-outline-search:focus {
+  border-color: var(--smme-accent-border, rgba(37, 99, 235, 0.35));
+}
+
+.smme-outline-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* 虚拟滚动下给浏览器一个明确的隔离提示 */
+  contain: strict;
+}
+
+.smme-outline-empty {
+  padding: 24px 12px;
+  font-size: 12px;
+  color: var(--smme-text-muted, #6b7280);
+  text-align: center;
+}
+
+.smme-outline-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  padding: 4px 12px;
+  font: inherit;
+  text-align: left;
+  background: transparent;
+  color: var(--smme-text, #08060d);
+  border: none;
+  border-bottom: 1px solid var(--smme-border, #e5e4e7);
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.smme-outline-row:hover {
+  background: var(--smme-btn-hover, #f3f4f6);
+}
+
+.smme-outline-row-text {
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.smme-outline-row-path {
+  font-size: 11px;
+  line-height: 1.2;
+  margin-top: 2px;
+  color: var(--smme-text-muted, #6b7280);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* ===== 暗色模式（跟随系统）===== */
+@media (prefers-color-scheme: dark) {
+  .smme-loading {
+    background: var(--smme-bg, #0f1014);
+    color: var(--smme-text-muted, #9ca3af);
+  }
+  .smme-outline {
+    background: var(--smme-bar-bg, #16171d);
+    border-right-color: var(--smme-border, #2e303a);
+  }
+  .smme-outline-head,
+  .smme-outline-row {
+    color: var(--smme-text, #f3f4f6);
+    border-bottom-color: var(--smme-border, #2e303a);
+  }
+  .smme-outline-tab,
+  .smme-outline-search {
+    background: var(--smme-btn-bg, #1a1b22);
+    border-color: var(--smme-border, #2e303a);
+    color: var(--smme-text, #f3f4f6);
+  }
+  .smme-outline-tab:hover,
+  .smme-outline-row:hover {
+    background: var(--smme-btn-hover, #22232c);
+  }
+}

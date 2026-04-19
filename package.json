@@ -1,0 +1,60 @@
+{
+  "name": "simple-mind-map-enhanced",
+  "version": "0.1.0",
+  "description": "基于 simple-mind-map 的 Vue 2.7 性能增强封装：懒加载 + 默认性能模式 + 智能全开 + 虚拟化大纲；原生 API 完全对等透传。",
+  "keywords": [
+    "simple-mind-map",
+    "mind-map",
+    "mindmap",
+    "vue",
+    "vue2",
+    "vue2.7",
+    "performance",
+    "virtual-scroll"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "*.vue"
+  ],
+  "main": "./src/smm-enhanced/index.ts",
+  "module": "./src/smm-enhanced/index.ts",
+  "types": "./src/smm-enhanced/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/smm-enhanced/index.ts",
+      "import": "./src/smm-enhanced/index.ts",
+      "default": "./src/smm-enhanced/index.ts"
+    },
+    "./style.css": "./src/smm-enhanced/style.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/smm-enhanced",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "peerDependencies": {
+    "simple-mind-map": ">=0.14.0",
+    "vue": "~2.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@types/node": "^24.12.2",
+    "@vitejs/plugin-vue2": "^2.3.4",
+    "eslint": "^9.39.4",
+    "globals": "^17.4.0",
+    "simple-mind-map": "^0.14.0-fix.2",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.58.0",
+    "vite": "^7.1.0",
+    "vue": "~2.7.16"
+  }
+}
